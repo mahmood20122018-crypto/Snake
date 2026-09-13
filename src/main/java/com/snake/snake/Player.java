@@ -7,46 +7,45 @@ import javafx.beans.property.SimpleIntegerProperty;
 
 public abstract class Player {
     private final double playerSize = 50;
-    private final DoubleProperty offsetX = new SimpleDoubleProperty(0);
-    private final DoubleProperty offsetY = new SimpleDoubleProperty(0);
-    private final IntegerProperty facing = new SimpleIntegerProperty(0);
+    public static final int TILE_SIZE = 20;
+    public static final int GRID_WIDTH = 500 / TILE_SIZE;   // 25
+    public static final int GRID_HEIGHT = 500 / TILE_SIZE;  // 25
+    public int snakeX = 12;
+    public int snakeY = 12;
+    private final IntegerProperty currentFacing = new SimpleIntegerProperty(0);
     //0 = North, 1 = West, 2 = South, 3 = East
+    private final IntegerProperty nextFacing = new SimpleIntegerProperty(0);
+    //0 = nothing, 1 = NORTH, 2 = WEST, 3 = SOUTH, 4 = EAST
 
     //Setters
-    public void setOffsetX(double newOffsetX) {
-        if(newOffsetX <= SnakeApplication.screenSize) {
-            offsetX.set(newOffsetX);
+    public void setCurrentFacing() {
+        if (getNextFacing() != 0) {
+            currentFacing.set(getNextFacing());
         }
     }
-    public void setOffsetY(double newOffsetY) {
-        if (newOffsetY <= SnakeApplication.screenSize) {
-            offsetY.set(newOffsetY);
+    public void setNextFacing(Integer newFacing) {
+        if (getNextFacing() == 0) {
+            if (newFacing < 5 &&  newFacing > 0) {
+                currentFacing.set(newFacing);
+            }
         }
     }
-    public void setFacing(Integer newFacing) {
-        if (newFacing < 4 &&  newFacing >= 0) {
-            facing.set(newFacing);
-        }
+    public void resetNextFacing() {
+        currentFacing.set(0);
     }
 
     //Getters
-    public DoubleProperty offsetXProperty() {
-        return offsetX;
+    public int getCurrentFacing() {
+        return currentFacing.get();
     }
-    public DoubleProperty offsetYProperty() {
-        return offsetY;
+    public IntegerProperty currentFacingProperty() {
+        return currentFacing;
     }
-    public double getOffsetX() {
-        return offsetX.get();
+    public int getNextFacing() {
+        return currentFacing.get();
     }
-    public double getOffsetY() {
-        return offsetY.get();
-    }
-    public int getFacing() {
-        return facing.get();
-    }
-    public IntegerProperty facingProperty() {
-        return facing;
+    public IntegerProperty nextFacingProperty() {
+        return currentFacing;
     }
     public double getPlayerSize() {
         return playerSize;
