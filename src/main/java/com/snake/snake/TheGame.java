@@ -2,7 +2,6 @@ package com.snake.snake;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.application.Platform;
 import javafx.beans.property.*;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -12,23 +11,22 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-import java.util.ArrayList;
-
-public class TheGame extends Player {
+public class TheGame extends Food {
     private static final BooleanProperty start = new SimpleBooleanProperty(false);
     private static final BooleanProperty death = new SimpleBooleanProperty(true);
     private Timeline timeline;
     private static Label startLabel;
+    private static Label counterLabel = new Label("Apples: 0");
 
     private void gameOver(Timeline timeline) {
         timeline.stop();
         System.out.println("Game Over");
         System.exit(0);
     }
-    private void gameTick(Timeline timeline,Rectangle square) {
+    private void gameTick(Timeline timeline,Rectangle square,Pane root) {
         movement(square);
         checkCol(timeline);
-        // Spawn/eat food
+        foodStats(root);
         // Update anything else
     }
     private void movement(Rectangle square){
@@ -49,23 +47,34 @@ public class TheGame extends Player {
             gameOver(timeline);
         }
     }
+    private void foodStats(Pane root) {
+        foodCheck();
+        counterLabel.setText("Apples: " + counter);
+    }
 
     public void init(Stage stage, Pane root, VBox card, Pane gameRoot, Scene scene){
         scene.getStylesheets().add(
                 getClass().getResource("style.css").toExternalForm()
         );
-        //Player
-        Rectangle square = new Rectangle(
+        //Player & Food
+        Rectangle snake = new Rectangle(
                 (scene.getWidth()- getPlayerSize()) / 2,
                 (scene.getHeight()- getPlayerSize()) / 2,
                 getPlayerSize(),
                 getPlayerSize()
         );
-        square.getStyleClass().add("snake");
-        root.getChildren().add(square);
+        snake.getStyleClass().add("snake");
+
+        spawnFood();
+        root.getChildren().add(snake);
+        root.getChildren().add(apple);
+        counterLabel.getStyleClass().add("counter");
+        counterLabel.autosize();
+        root.getChildren().add(counterLabel);
+
         //Timeline
         timeline = new Timeline(
-                new KeyFrame(Duration.millis(150), e -> gameTick(timeline, square))
+                new KeyFrame(Duration.millis(150), e -> gameTick(timeline, snake, root))
         );
         timeline.setCycleCount(Timeline.INDEFINITE);
 
