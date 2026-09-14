@@ -1,21 +1,18 @@
 package com.snake.snake;
 
-import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.IntegerProperty;
-import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 public abstract class Player {
-    private final double playerSize = 50;
+    private final double playerSize = 20;
     public static final int TILE_SIZE = 20;
-    public static final int GRID_WIDTH = 500 / TILE_SIZE;   // 25
-    public static final int GRID_HEIGHT = 500 / TILE_SIZE;  // 25
+    public static final int GRID_SIZE = 500 / TILE_SIZE;
     public int snakeX = 12;
     public int snakeY = 12;
     private final IntegerProperty currentFacing = new SimpleIntegerProperty(0);
-    //0 = North, 1 = West, 2 = South, 3 = East
+    //0 = nothing, 1 = SOUTH, 2 = EAST, 3 = NORTH, 4 = WEST
     private final IntegerProperty nextFacing = new SimpleIntegerProperty(0);
-    //0 = nothing, 1 = NORTH, 2 = WEST, 3 = SOUTH, 4 = EAST
+    //0 = nothing, 1 = SOUTH, 2 = EAST, 3 = NORTH, 4 = WEST
 
     //Setters
     public void setCurrentFacing() {
@@ -26,12 +23,12 @@ public abstract class Player {
     public void setNextFacing(Integer newFacing) {
         if (getNextFacing() == 0) {
             if (newFacing < 5 &&  newFacing > 0) {
-                currentFacing.set(newFacing);
+                nextFacing.set(newFacing);
             }
         }
     }
     public void resetNextFacing() {
-        currentFacing.set(0);
+        nextFacing.set(0);
     }
 
     //Getters
@@ -42,10 +39,10 @@ public abstract class Player {
         return currentFacing;
     }
     public int getNextFacing() {
-        return currentFacing.get();
+        return nextFacing.get();
     }
     public IntegerProperty nextFacingProperty() {
-        return currentFacing;
+        return nextFacing;
     }
     public double getPlayerSize() {
         return playerSize;

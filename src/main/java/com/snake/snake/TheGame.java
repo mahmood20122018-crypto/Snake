@@ -5,37 +5,51 @@ import javafx.animation.Timeline;
 import javafx.beans.property.*;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.layout.Pane;
+import javafx.scene.layout.*;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
 public class TheGame extends Player {
-    private final BooleanProperty start = new SimpleBooleanProperty(false);
-    private final BooleanProperty death = new SimpleBooleanProperty(true);
+    private static final BooleanProperty start = new SimpleBooleanProperty(false);
+    private static final BooleanProperty death = new SimpleBooleanProperty(true);
+    private Timeline timeline;
+    private static Label startLabel;
 
-    private void gameTick(Scene scene, Rectangle square) {
-        movement(scene,square);
-        // Check collisions
+    private void gameOver(Timeline timeline) {
+        timeline.stop();
+        System.out.println("Game Over");
+        System.exit(0);
+    }
+    private void gameTick(Timeline timeline,Rectangle square) {
+        movement(square);
+        checkCol(timeline);
         // Spawn/eat food
         // Update anything else
     }
-    private void movement(Scene scene, Rectangle square){
-        square.xProperty().bind(
-                scene.widthProperty().subtract(getPlayerSize()).divide(2).subtract(snakeX)
-        );
-        square.yProperty().bind(
-                scene.heightProperty().subtract(getPlayerSize()).divide(2).subtract(snakeY)
-        );
+    private void movement(Rectangle square){
         switch (getCurrentFacing()) {
             case 1 -> snakeY++;
             case 2 -> snakeX++;
             case 3 -> snakeY--;
             case 4 -> snakeX--;
         }
+        setCurrentFacing();
+        resetNextFacing();
+        square.setX(snakeX * TILE_SIZE);
+        square.setY(snakeY * TILE_SIZE);
+    }
+    private void checkCol(Timeline timeline){
+        if (snakeY < 0 || snakeY > (GRID_SIZE-1)
+        || snakeX < 0 || snakeX > (GRID_SIZE-1)) {
+            gameOver(timeline);
+        }
     }
 
-    public void init(Stage stage, Pane root, Pane preStart, Pane gameRoot, Scene scene){
+    public void init(Stage stage, Pane root, Pane preGame, Pane gameRoot, Scene scene){
+        scene.getStylesheets().add(
+                getClass().getResource("style.css").toExternalForm()
+        );
         //Player
         Rectangle square = new Rectangle(
                 (scene.getWidth()- getPlayerSize()) / 2,
@@ -43,32 +57,21 @@ public class TheGame extends Player {
                 getPlayerSize(),
                 getPlayerSize()
         );
-        square.setStyle("-fx-fill: blue;");
+        square.getStyleClass().add("snake");
         root.getChildren().add(square);
         //Timeline
-        Timeline timeline = new Timeline(
-                new KeyFrame(Duration.millis(100), e -> {
-                    gameTick(scene, square);
-                })
+        timeline = new Timeline(
+                new KeyFrame(Duration.millis(150), e -> gameTick(timeline, square))
         );
         timeline.setCycleCount(Timeline.INDEFINITE);
-
-        Label startLabel = new Label("Press Space to start");
-        startLabel.setPrefHeight(30);
-        startLabel.setLayoutX(
-                (scene.getWidth() - 110) / 2
-        );
-        startLabel.setLayoutY(
-                (scene.getHeight() - (30 - 75)) / 2
-        );
 
         //Register
         scene.setOnKeyPressed(e -> {
             switch (e.getCode()) {
-                case W -> setNextFacing(1);
-                case S -> setNextFacing(3);
-                case A -> setNextFacing(2);
-                case D -> setNextFacing(4);
+                case W -> setNextFacing(3);
+                case S -> setNextFacing(1);
+                case A -> setNextFacing(4);
+                case D -> setNextFacing(2);
                 case SPACE -> start.set(true);
             }
             if (start.get() && death.get()) {
@@ -78,7 +81,16 @@ public class TheGame extends Player {
             }
         });
         //Extra
-        preStart.getChildren().addAll(startLabel);
+        startLabel = new Label("Press Space to start");
+        startLabel.getStyleClass().add("startLabel");
+        startLabel.applyCss();
+        startLabel.autosize();
+
+        StackPane preGame2 = new StackPane();
+        preGame2.getChildren().addAll(startLabel);
+        preGame2.getStyleClass().add("preGame");
+
+        preGame.getChildren().addAll(preGame2);
         stage.setScene(scene);
     }
 }

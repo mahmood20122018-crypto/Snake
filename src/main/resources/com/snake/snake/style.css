@@ -1,0 +1,15 @@
+.snake {
+    -fx-fill: green;
+}
+.startLabel {
+    -fx-font-size: 24px;
+}
+.preGame {
+    -fx-background-color: #808080;
+    -fx-border-color: #aeaeae;
+    -fx-border-width: 2px;
+    -fx-border-style: solid;
+    -fx-background-radius: 17;
+    -fx-padding: 1 1 1 1;
+    -fx-border-radius: 15;
+}
