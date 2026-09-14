@@ -21,8 +21,16 @@ public abstract class Player {
         }
     }
     public void setNextFacing(Integer newFacing) {
+        int x = 0;
+        if (newFacing < 3) { //0,1,2
+            x = newFacing+2;
+        } else { //3,4
+            x = newFacing-2;
+        }
         if (getNextFacing() == 0) {
-            if (newFacing < 5 &&  newFacing > 0) {
+            if ((newFacing < 5 &&  newFacing > 0) &&
+                    currentFacing.get() != x
+            ) {
                 nextFacing.set(newFacing);
             }
         }

@@ -5,11 +5,11 @@
     -fx-font-size: 24px;
 }
 .preGame {
-    -fx-background-color: #808080;
-    -fx-border-color: #aeaeae;
+    -fx-background-color: #7ddc7d;
+    -fx-border-color: #3cb83c;
     -fx-border-width: 2px;
     -fx-border-style: solid;
     -fx-background-radius: 17;
-    -fx-padding: 1 1 1 1;
+    -fx-padding: 100 50 100 50;
     -fx-border-radius: 15;
 }

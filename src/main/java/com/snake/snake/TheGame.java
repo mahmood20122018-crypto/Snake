@@ -2,13 +2,17 @@ package com.snake.snake;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.beans.property.*;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+
+import java.util.ArrayList;
 
 public class TheGame extends Player {
     private static final BooleanProperty start = new SimpleBooleanProperty(false);
@@ -46,7 +50,7 @@ public class TheGame extends Player {
         }
     }
 
-    public void init(Stage stage, Pane root, Pane preGame, Pane gameRoot, Scene scene){
+    public void init(Stage stage, Pane root, VBox card, Pane gameRoot, Scene scene){
         scene.getStylesheets().add(
                 getClass().getResource("style.css").toExternalForm()
         );
@@ -83,14 +87,16 @@ public class TheGame extends Player {
         //Extra
         startLabel = new Label("Press Space to start");
         startLabel.getStyleClass().add("startLabel");
-        startLabel.applyCss();
-        startLabel.autosize();
 
-        StackPane preGame2 = new StackPane();
-        preGame2.getChildren().addAll(startLabel);
-        preGame2.getStyleClass().add("preGame");
+        VBox preGame = new VBox();
+        preGame.setAlignment(Pos.CENTER);
+        preGame.setSpacing(10);
+        preGame.setFillWidth(false);
+        preGame.getChildren().addAll(startLabel);
+        preGame.getStyleClass().add("preGame");
+        preGame.setMaxWidth(Region.USE_PREF_SIZE);
 
-        preGame.getChildren().addAll(preGame2);
+        card.getChildren().addAll(preGame);
         stage.setScene(scene);
     }
 }
