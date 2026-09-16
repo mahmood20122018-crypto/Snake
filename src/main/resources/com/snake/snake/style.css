@@ -1,5 +1,13 @@
-.snake {
+.head {
     -fx-fill: green;
+    -fx-stroke: #5a0a0a;
+    -fx-stroke-width: 2;
+}
+
+.body {
+    -fx-fill: green;
+    -fx-stroke: black;
+    -fx-stroke-width: 2;
 }
 .apple {
     -fx-fill: red;

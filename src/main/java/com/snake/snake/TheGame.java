@@ -15,7 +15,6 @@ public class TheGame extends Food {
     private static final BooleanProperty start = new SimpleBooleanProperty(false);
     private static final BooleanProperty death = new SimpleBooleanProperty(true);
     private Timeline timeline;
-    private static Label startLabel;
     private static Label counterLabel = new Label("Apples: 0");
 
     private void gameOver(Timeline timeline) {
@@ -27,28 +26,28 @@ public class TheGame extends Food {
         movement(square);
         checkCol(timeline);
         foodStats(root);
-        // Update anything else
     }
     private void movement(Rectangle square){
+        moveBodies();
         switch (getCurrentFacing()) {
-            case 1 -> snakeY++;
-            case 2 -> snakeX++;
-            case 3 -> snakeY--;
-            case 4 -> snakeX--;
+            case 1 -> snakeHeadY++;
+            case 2 -> snakeHeadX++;
+            case 3 -> snakeHeadY--;
+            case 4 -> snakeHeadX--;
         }
         setCurrentFacing();
         resetNextFacing();
-        square.setX(snakeX * TILE_SIZE);
-        square.setY(snakeY * TILE_SIZE);
+        square.setX(snakeHeadX * TILE_SIZE);
+        square.setY(snakeHeadY * TILE_SIZE);
     }
     private void checkCol(Timeline timeline){
-        if (snakeY < 0 || snakeY > (GRID_SIZE-1)
-        || snakeX < 0 || snakeX > (GRID_SIZE-1)) {
+        if (snakeHeadY < 0 || snakeHeadY > (GRID_SIZE-1)
+        || snakeHeadX < 0 || snakeHeadX > (GRID_SIZE-1)) {
             gameOver(timeline);
         }
     }
     private void foodStats(Pane root) {
-        foodCheck();
+        foodCheck(root);
         counterLabel.setText("Apples: " + counter);
     }
 
@@ -63,7 +62,7 @@ public class TheGame extends Food {
                 getPlayerSize(),
                 getPlayerSize()
         );
-        snake.getStyleClass().add("snake");
+        snake.getStyleClass().add("head");
 
         spawnFood();
         root.getChildren().add(snake);
@@ -94,7 +93,7 @@ public class TheGame extends Food {
             }
         });
         //Extra
-        startLabel = new Label("Press Space to start");
+        Label startLabel = new Label("Press Space to start");
         startLabel.getStyleClass().add("startLabel");
 
         VBox preGame = new VBox();

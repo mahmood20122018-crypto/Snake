@@ -1,17 +1,18 @@
 package com.snake.snake;
 
+import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 
 import java.util.Random;
 
 public class Food extends Player {
-    private final double foodSize = 20;
     public int foodX;
     public int foodY;
     public int counter = 0;
     public Rectangle apple = new Rectangle();
 
     public void spawnFood() {
+        double foodSize = 20;
         Random rand = new Random();
         foodX = rand.nextInt(GRID_SIZE);
         foodY = rand.nextInt(GRID_SIZE);
@@ -23,15 +24,11 @@ public class Food extends Player {
 
         apple.getStyleClass().add("apple");
     }
-    public void foodCheck() {
-        if (foodX == snakeX && foodY == snakeY) {
+    public void foodCheck(Pane root) {
+        if (foodX == snakeHeadX && foodY == snakeHeadY) {
             spawnFood();
             counter++;
+            addNewBody(root);
         }
-    }
-
-    //Getters
-    public double getFoodSize() {
-        return foodSize;
     }
 }

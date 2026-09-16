@@ -2,16 +2,23 @@ package com.snake.snake;
 
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.scene.layout.Pane;
+import javafx.scene.shape.Rectangle;
+
+import java.util.ArrayList;
+import java.util.LinkedList;
 
 public abstract class Player {
     private final double playerSize = 20;
     public static final int TILE_SIZE = 20;
     public static final int GRID_SIZE = 500 / TILE_SIZE;
-    public int snakeX = 12;
-    public int snakeY = 12;
+    private final LinkedList<Integer> snakeBodyX = new  LinkedList<>();
+    private final LinkedList<Integer> snakeBodyY = new  LinkedList<>();
+    public int snakeHeadX = 12;
+    public int snakeHeadY = 12;
     private final IntegerProperty currentFacing = new SimpleIntegerProperty(0);
-    //0 = nothing, 1 = SOUTH, 2 = EAST, 3 = NORTH, 4 = WEST
     private final IntegerProperty nextFacing = new SimpleIntegerProperty(0);
+    private ArrayList<Rectangle> body = new ArrayList<>();
     //0 = nothing, 1 = SOUTH, 2 = EAST, 3 = NORTH, 4 = WEST
 
     //Setters
@@ -21,7 +28,7 @@ public abstract class Player {
         }
     }
     public void setNextFacing(Integer newFacing) {
-        int x = 0;
+        int x;
         if (newFacing < 3) { //0,1,2
             x = newFacing+2;
         } else { //3,4
@@ -37,6 +44,42 @@ public abstract class Player {
     }
     public void resetNextFacing() {
         nextFacing.set(0);
+    }
+
+    public void addNewBody(Pane root) {
+        if (!snakeBodyX.isEmpty()) {
+            body.add(new Rectangle(
+                    snakeBodyX.getLast() * TILE_SIZE,
+                    snakeBodyX.getLast() * TILE_SIZE,
+                    playerSize,
+                    playerSize
+            ));
+        } else {
+            body.add(new Rectangle(
+                    snakeHeadX * TILE_SIZE,
+                    snakeHeadY * TILE_SIZE,
+                    playerSize,
+                    playerSize
+            ));
+        }
+        snakeBodyX.add((int) body.getLast().getX());
+        snakeBodyY.add((int) body.getLast().getY());
+        Rectangle segment = body.getLast();
+        segment.getStyleClass().add("body");
+        root.getChildren().add(segment);
+    }
+    public void moveBodies() {
+        if (!snakeBodyX.isEmpty()) {
+            snakeBodyX.removeFirst();
+            snakeBodyY.removeFirst();
+            snakeBodyX.add(snakeHeadX);
+            snakeBodyY.add(snakeHeadY);
+            for (int i = 0; i < body.size(); i++) {
+                Rectangle segment = body.get(i);
+                segment.setX(snakeBodyX.get(i) * TILE_SIZE);
+                segment.setY(snakeBodyY.get(i) * TILE_SIZE);
+            }
+        }
     }
 
     //Getters
