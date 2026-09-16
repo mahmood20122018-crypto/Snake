@@ -5,7 +5,7 @@ import javafx.animation.Timeline;
 import javafx.beans.property.*;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
@@ -16,6 +16,7 @@ public class TheGame extends Food {
     private static final BooleanProperty death = new SimpleBooleanProperty(true);
     private Timeline timeline;
     private static Label counterLabel = new Label("Apples: 0");
+    private String selected;
 
     private void gameOver(Timeline timeline) {
         timeline.stop();
@@ -29,11 +30,37 @@ public class TheGame extends Food {
     }
     private void movement(Rectangle square){
         moveBodies();
-        switch (getCurrentFacing()) {
-            case 1 -> snakeHeadY++;
-            case 2 -> snakeHeadX++;
-            case 3 -> snakeHeadY--;
-            case 4 -> snakeHeadX--;
+        for (int x = 0;x < 2;x++) {
+            if (selected.equals("Wrap Around")) {
+                if (snakeHeadY < 0) {
+                    snakeHeadY = GRID_SIZE -1;
+                    break;
+                } else if (snakeHeadY > (GRID_SIZE - 1)) {
+                    snakeHeadY = 0;
+                    break;
+                } else if (snakeHeadX < 0) {
+                    snakeHeadX = GRID_SIZE -1;
+                    break;
+                } else if (snakeHeadX > (GRID_SIZE - 1)) {
+                    snakeHeadX = 0;
+                    break;
+                } else {
+                    switch (getCurrentFacing()) {
+                        case 1 -> snakeHeadY++;
+                        case 2 -> snakeHeadX++;
+                        case 3 -> snakeHeadY--;
+                        case 4 -> snakeHeadX--;
+                    }
+                    break;
+                }
+            } else {
+                switch (getCurrentFacing()) {
+                    case 1 -> snakeHeadY++;
+                    case 2 -> snakeHeadX++;
+                    case 3 -> snakeHeadY--;
+                    case 4 -> snakeHeadX--;
+                }
+            }
         }
         setCurrentFacing();
         resetNextFacing();
@@ -41,9 +68,11 @@ public class TheGame extends Food {
         square.setY(snakeHeadY * TILE_SIZE);
     }
     private void checkCol(Timeline timeline){
-        if (snakeHeadY < 0 || snakeHeadY > (GRID_SIZE-1)
-        || snakeHeadX < 0 || snakeHeadX > (GRID_SIZE-1)) {
-            gameOver(timeline);
+        if (selected.equals("Classic")) {
+            if (snakeHeadY < 0 || snakeHeadY > (GRID_SIZE - 1)
+                    || snakeHeadX < 0 || snakeHeadX > (GRID_SIZE - 1)) {
+                gameOver(timeline);
+            }
         }
     }
     private void foodStats(Pane root) {
@@ -80,10 +109,10 @@ public class TheGame extends Food {
         //Register
         scene.setOnKeyPressed(e -> {
             switch (e.getCode()) {
-                case W -> setNextFacing(3);
-                case S -> setNextFacing(1);
-                case A -> setNextFacing(4);
-                case D -> setNextFacing(2);
+                case W, UP -> setNextFacing(3);
+                case S, DOWN -> setNextFacing(1);
+                case A, LEFT -> setNextFacing(4);
+                case D, RIGHT -> setNextFacing(2);
                 case SPACE -> start.set(true);
             }
             if (start.get() && death.get()) {
@@ -92,19 +121,30 @@ public class TheGame extends Food {
                 death.set(false);
             }
         });
-        //Extra
+        //Before Game
         Label startLabel = new Label("Press Space to start");
         startLabel.getStyleClass().add("startLabel");
+
+        ComboBox<String> gameMode = new ComboBox<>();
+        gameMode.getItems().addAll(
+                "Classic",
+                "Wrap Around"
+        );
+        gameMode.setValue("Wrap Around"); // Default selection
+        gameMode.getStyleClass().add("gameMode");
+        gameMode.setFocusTraversable(false);
+        selected = gameMode.getValue();
 
         VBox preGame = new VBox();
         preGame.setAlignment(Pos.CENTER);
         preGame.setSpacing(10);
         preGame.setFillWidth(false);
+        preGame.getChildren().addAll(gameMode);
         preGame.getChildren().addAll(startLabel);
         preGame.getStyleClass().add("preGame");
         preGame.setMaxWidth(Region.USE_PREF_SIZE);
-
         card.getChildren().addAll(preGame);
+
         stage.setScene(scene);
     }
 }

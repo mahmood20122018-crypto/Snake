@@ -19,6 +19,14 @@
 .counter {
     -fx-font-size: 24px;
 }
+.gameMode {
+    -fx-background-color: #258325;
+    -fx-border-color: #3cb83c;
+    -fx-border-width: 2px;
+    -fx-border-style: solid;
+    -fx-background-radius: 17;
+    -fx-border-radius: 15;
+}
 
 .preGame {
     -fx-background-color: #7ddc7d;

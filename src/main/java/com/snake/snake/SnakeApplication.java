@@ -34,7 +34,7 @@ public class SnakeApplication extends Application {
  *  - Make movement continuous ✅
  *  - Prevent going off-screen ✅
  *  - Make it so you cant go opposite of where you are facing currently ✅
- *  - Add snake body
+ *  - Add snake body ✅
  *  - Add food ✅
  *  - Detect collisions
  *  - Score label ✅

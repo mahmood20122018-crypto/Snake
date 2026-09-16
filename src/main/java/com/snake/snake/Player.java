@@ -50,7 +50,7 @@ public abstract class Player {
         if (!snakeBodyX.isEmpty()) {
             body.add(new Rectangle(
                     snakeBodyX.getLast() * TILE_SIZE,
-                    snakeBodyX.getLast() * TILE_SIZE,
+                    snakeBodyY.getLast() * TILE_SIZE,
                     playerSize,
                     playerSize
             ));
@@ -62,8 +62,8 @@ public abstract class Player {
                     playerSize
             ));
         }
-        snakeBodyX.add((int) body.getLast().getX());
-        snakeBodyY.add((int) body.getLast().getY());
+        snakeBodyX.add((int) body.getLast().getX()/TILE_SIZE);
+        snakeBodyY.add((int) body.getLast().getY()/TILE_SIZE);
         Rectangle segment = body.getLast();
         segment.getStyleClass().add("body");
         root.getChildren().add(segment);
