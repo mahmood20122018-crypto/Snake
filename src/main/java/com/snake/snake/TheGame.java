@@ -6,6 +6,8 @@ import javafx.beans.property.*;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
@@ -30,8 +32,8 @@ public class TheGame extends Food {
     }
     private void movement(Rectangle square){
         moveBodies();
-        for (int x = 0;x < 2;x++) {
-            if (selected.equals("Wrap Around")) {
+        for (int x = 0;x < 1;x++) {
+            if ("Wrap Around".equals(selected)) {
                 if (snakeHeadY < 0) {
                     snakeHeadY = GRID_SIZE -1;
                     break;
@@ -68,10 +70,19 @@ public class TheGame extends Food {
         square.setY(snakeHeadY * TILE_SIZE);
     }
     private void checkCol(Timeline timeline){
-        if (selected.equals("Classic")) {
+        if ("Classic".equals(selected)) {
             if (snakeHeadY < 0 || snakeHeadY > (GRID_SIZE - 1)
                     || snakeHeadX < 0 || snakeHeadX > (GRID_SIZE - 1)) {
                 gameOver(timeline);
+            }
+        }
+        if (!body.isEmpty()) {
+            for (int x = 0; x < body.size(); x++) {
+                int X = snakeBodyX.get(x);
+                int Y = snakeBodyY.get(x);
+                if (snakeHeadX == X && snakeHeadY == Y) {
+                    gameOver(timeline);
+                }
             }
         }
     }
@@ -130,10 +141,12 @@ public class TheGame extends Food {
                 "Classic",
                 "Wrap Around"
         );
-        gameMode.setValue("Wrap Around"); // Default selection
+        gameMode.setValue("Classic"); // Default selection
         gameMode.getStyleClass().add("gameMode");
         gameMode.setFocusTraversable(false);
-        selected = gameMode.getValue();
+        gameMode.addEventHandler(MouseEvent.MOUSE_CLICKED, e -> {
+            selected = gameMode.getValue();
+        });
 
         VBox preGame = new VBox();
         preGame.setAlignment(Pos.CENTER);

@@ -14,9 +14,28 @@ public class Food extends Player {
     public void spawnFood() {
         double foodSize = 20;
         Random rand = new Random();
-        foodX = rand.nextInt(GRID_SIZE);
-        foodY = rand.nextInt(GRID_SIZE);
-
+        boolean continueCreation = false;
+        while (!continueCreation) {
+            continueCreation = false;
+            foodX = rand.nextInt(GRID_SIZE);
+            foodY = rand.nextInt(GRID_SIZE);
+            if (!body.isEmpty()) {
+                for (int x = 0; x < body.size(); x++) {
+                    int X = snakeBodyX.get(x);
+                    int Y = snakeBodyY.get(x);
+                    if (foodX != X && foodY != Y) {
+                        continueCreation = true;
+                        break;
+                    }
+                }
+            } else {
+                continueCreation = true;
+                //Hopefully the 6.25% chance where apple is inside players head wont happen
+            }
+            if (foodX == snakeHeadX && foodY == snakeHeadY) {
+                continueCreation = false;
+            }
+        }
         apple.setX(foodX * TILE_SIZE);
         apple.setY(foodY * TILE_SIZE);
         apple.setHeight(foodSize);

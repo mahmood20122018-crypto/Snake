@@ -12,13 +12,13 @@ public abstract class Player {
     private final double playerSize = 20;
     public static final int TILE_SIZE = 20;
     public static final int GRID_SIZE = 500 / TILE_SIZE;
-    private final LinkedList<Integer> snakeBodyX = new  LinkedList<>();
-    private final LinkedList<Integer> snakeBodyY = new  LinkedList<>();
+    protected final LinkedList<Integer> snakeBodyX = new  LinkedList<>();
+    protected final LinkedList<Integer> snakeBodyY = new  LinkedList<>();
     public int snakeHeadX = 12;
     public int snakeHeadY = 12;
     private final IntegerProperty currentFacing = new SimpleIntegerProperty(0);
     private final IntegerProperty nextFacing = new SimpleIntegerProperty(0);
-    private ArrayList<Rectangle> body = new ArrayList<>();
+    protected ArrayList<Rectangle> body = new ArrayList<>();
     //0 = nothing, 1 = SOUTH, 2 = EAST, 3 = NORTH, 4 = WEST
 
     //Setters

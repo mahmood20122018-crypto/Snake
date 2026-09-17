@@ -1,6 +1,6 @@
 .head {
     -fx-fill: green;
-    -fx-stroke: #5a0a0a;
+    -fx-stroke: #0d5c0d;
     -fx-stroke-width: 2;
 }
 
@@ -20,7 +20,7 @@
     -fx-font-size: 24px;
 }
 .gameMode {
-    -fx-background-color: #258325;
+    -fx-background-color: #4bcc4b;
     -fx-border-color: #3cb83c;
     -fx-border-width: 2px;
     -fx-border-style: solid;
